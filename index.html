@@ -245,25 +245,35 @@ main span[data-kind="色票"]{display:inline-block;width:1em;height:1em;vertical
 
 /* 列印：所有節都展開，隱藏工具列、目錄、打勾框、複製鈕 */
 @media print{
+  @page{size:A4;margin:16mm 14mm}
   .topbar,.sidebar,.backdrop,.unit-pager,.skip-link,.code-card-head,.step-check,#printBtn{display:none!important}
-  body{background:#fff}
+  body{background:#fff;font-size:14px;line-height:1.7}
   .shell{padding-top:0}
   .content,.js-ready .content{margin:0;padding:0}
   main{max-width:none;border:none;box-shadow:none;padding:0;border-radius:0}
+  main>p:not([data-kind]),.unit-panel>p:not([data-kind]),main>ul,main>ol,.unit-panel>ul,.unit-panel>ol{max-width:none;font-size:14px;line-height:1.75;margin-bottom:1em}
+  main p[data-kind="導言"]{max-width:none;font-size:15.5px;margin:6px 0 22px}
+  main h1{font-size:23px;margin-bottom:14px}
+  main h2{font-size:17.5px;margin:34px 0 12px}
+  main p[data-kind="眉標"]{margin-top:34px}
+  main h2::after,main p[data-kind="眉標"]::before{top:-18px;border-top-color:#CCC}
   .js-ready .unit-panel{display:block!important;break-after:page}
   .js-ready .unit-panel:last-child{break-after:auto}
-  .code-card{border:1px solid #999;background:#f8f8f8!important}
-  main pre[data-kind="複製"]{background:#f8f8f8!important;color:#111!important}
+  .code-card{border:1px solid #999;background:#f8f8f8!important;break-inside:avoid}
+  main pre[data-kind="複製"]{background:#f8f8f8!important;color:#111!important;font-size:12.5px}
   .js-ready main code[data-kind="複製"]::after{content:none}
+  main section[data-kind="步驟"],main section[data-kind="重點"],main section[data-kind="讀完之後"],main blockquote,main figure,main tr{break-inside:avoid;page-break-inside:avoid}
   main section[data-kind="步驟"].is-done{background:var(--surface-soft);border-color:var(--border)}
   main section[data-kind="步驟"]>h3:first-of-type{padding-right:0}
   .table-wrap{overflow:visible}
+  main table{font-size:13px}
+  main table:has(tr>:nth-child(3)){min-width:0}
   main figure[data-kind="示意"]{overflow:visible}
   main figure[data-kind="示意"] svg{min-width:0}
-  /* 色帶改成線條；螢光底保留淡色 */
-  main h2,main p[data-kind="眉標"]{background:none!important;break-after:avoid}
-  main h2::after,main p[data-kind="眉標"]::before{border-top-color:#BBB}
-  main strong{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* 色帶改成線條；保留重點色與螢光底 */
+  main h1,main h2,main h3,main p[data-kind="眉標"],main p[data-kind="段"]{break-after:avoid;page-break-after:avoid}
+  main h2,main p[data-kind="眉標"]{background:none!important}
+  main strong,main section[data-kind="步驟"]::before,main section[data-kind="重點"],main section[data-kind="讀完之後"],main p[data-kind="看到"],main figure[data-kind="長條"] li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
